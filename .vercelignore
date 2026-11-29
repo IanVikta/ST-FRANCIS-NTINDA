@@ -1,0 +1,9 @@
+forms/*.php
+events/*.php
+admin/*.php
+uploads/
+data/.htaccess
+
+data/
+admin/auth.php
+admin/download.php

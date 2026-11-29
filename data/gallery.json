@@ -1,0 +1,245 @@
+[
+    {
+        "id": "campus",
+        "title": "Campus & Facilities",
+        "desc": "Our serene learning environment, modern classrooms, library, and boarding dormitories in Ntinda.",
+        "cover": "assets/img/education/campus-3.webp",
+        "images": [
+            {
+                "id": "img_101",
+                "src": "assets/img/education/campus-3.webp",
+                "title": "Main Administration & Classroom Block",
+                "desc": "Spacious, well-ventilated classrooms designed for focused learning.",
+                "thumb": "assets/img/gallery-thumbs/campus-3.webp",
+                "width": 1024,
+                "height": 683
+            },
+            {
+                "id": "img_102",
+                "src": "assets/img/education/campus-4.webp",
+                "title": "School Library & Reading Resource Center",
+                "desc": "Equipped with curriculum textbooks, storybooks, and reference materials for P.1 to P.7.",
+                "thumb": "assets/img/gallery-thumbs/campus-4.webp",
+                "width": 1024,
+                "height": 683
+            },
+            {
+                "id": "img_103",
+                "src": "assets/img/education/campus-8.webp",
+                "title": "School Grounds & Walkways",
+                "desc": "Safe, green, and child-friendly walkways across the Ntinda campus.",
+                "thumb": "assets/img/gallery-thumbs/campus-8.webp",
+                "width": 1024,
+                "height": 683
+            },
+            {
+                "id": "img_104",
+                "src": "assets/img/education/campus-10.webp",
+                "title": "Boarding Dormitory Wing",
+                "desc": "Secure and comfortable boarding facilities with dedicated matrons and wardens.",
+                "thumb": "assets/img/gallery-thumbs/campus-10.webp",
+                "width": 1024,
+                "height": 683
+            }
+        ],
+        "coverThumb": "assets/img/gallery-thumbs/campus-3.webp"
+    },
+    {
+        "id": "academics",
+        "title": "Classroom & Academics",
+        "desc": "Interactive lessons, practical science, ICT literacy, and UNEB PLE preparation.",
+        "cover": "assets/img/education/education-1.webp",
+        "images": [
+            {
+                "id": "img_201",
+                "src": "assets/img/education/education-1.webp",
+                "title": "Upper Primary Interactive Lesson",
+                "desc": "Teachers engaging P.6 and P.7 candidates in problem-solving and critical thinking.",
+                "thumb": "assets/img/gallery-thumbs/education-1.webp",
+                "width": 1024,
+                "height": 683
+            },
+            {
+                "id": "img_202",
+                "src": "assets/img/education/education-2.webp",
+                "title": "Lower Primary Literacy Session",
+                "desc": "Building strong foundations in reading, phonics, and numeracy for P.1\u2013P.3 learners.",
+                "thumb": "assets/img/gallery-thumbs/education-2.webp",
+                "width": 1024,
+                "height": 683
+            },
+            {
+                "id": "img_203",
+                "src": "assets/img/education/education-5.webp",
+                "title": "Practical Science & Discovery",
+                "desc": "Hands-on integrated science experiments in the classroom.",
+                "thumb": "assets/img/gallery-thumbs/education-5.webp",
+                "width": 1024,
+                "height": 683
+            },
+            {
+                "id": "img_204",
+                "src": "assets/img/education/students-2.webp",
+                "title": "Group Revision & Peer Learning",
+                "desc": "Pupils collaborating on mathematics and social studies assignments.",
+                "thumb": "assets/img/gallery-thumbs/students-2.webp",
+                "width": 1024,
+                "height": 683
+            }
+        ],
+        "coverThumb": "assets/img/gallery-thumbs/education-1.webp"
+    },
+    {
+        "id": "sports",
+        "title": "Sports & Co-Curricular",
+        "desc": "Athletics, football, netball, swimming, music, dance, and drama.",
+        "cover": "assets/img/education/activities-2.webp",
+        "images": [
+            {
+                "id": "img_301",
+                "src": "assets/img/education/activities-2.webp",
+                "title": "Inter-House Athletics Championship",
+                "desc": "Pupils competing in track and field events during our annual Sports Gala.",
+                "thumb": "assets/img/gallery-thumbs/activities-2.webp",
+                "width": 1024,
+                "height": 683
+            },
+            {
+                "id": "img_302",
+                "src": "assets/img/education/activities-4.webp",
+                "title": "Music, Dance & Drama Festival",
+                "desc": "Learners showcasing traditional Ugandan cultural dances and choral music.",
+                "thumb": "assets/img/gallery-thumbs/activities-4.webp",
+                "width": 1024,
+                "height": 683
+            },
+            {
+                "id": "img_303",
+                "src": "assets/img/education/activities-6.webp",
+                "title": "Creative Arts & Crafts Club",
+                "desc": "Developing artistic talent and handiwork skills every Friday afternoon.",
+                "thumb": "assets/img/gallery-thumbs/activities-6.webp",
+                "width": 1024,
+                "height": 683
+            },
+            {
+                "id": "img_304",
+                "src": "assets/img/education/activities-8.webp",
+                "title": "Football & Netball Training",
+                "desc": "Physical education and teamwork on the school sports pitch.",
+                "thumb": "assets/img/gallery-thumbs/activities-8.webp",
+                "width": 1024,
+                "height": 683
+            }
+        ],
+        "coverThumb": "assets/img/gallery-thumbs/activities-2.webp"
+    },
+    {
+        "id": "awards",
+        "title": "Awards & Celebrations",
+        "desc": "Celebrating academic excellence, top PLE performers, and outstanding discipline.",
+        "cover": "assets/img/education/awards.jpg",
+        "images": [
+            {
+                "id": "img_401",
+                "src": "assets/img/education/awards.jpg",
+                "title": "Annual Speech & Prize-Giving Day",
+                "desc": "Recognizing top-performing pupils in academics, leadership, and co-curricular activities.",
+                "thumb": "assets/img/gallery-thumbs/awards.webp",
+                "width": 800,
+                "height": 533
+            },
+            {
+                "id": "img_402",
+                "src": "assets/img/education/HP3.jpg",
+                "title": "School Leadership & Prefectorial Investiture",
+                "desc": "Newly elected pupil leaders taking their oath of service.",
+                "thumb": "assets/img/gallery-thumbs/HP3.webp",
+                "width": 800,
+                "height": 533
+            },
+            {
+                "id": "img_403",
+                "src": "assets/img/education/inspiring.jpg",
+                "title": "Top PLE Candidates Recognition",
+                "desc": "Celebrating our Division One candidates with parents and teachers.",
+                "thumb": "assets/img/gallery-thumbs/inspiring.webp",
+                "width": 1080,
+                "height": 720
+            }
+        ],
+        "coverThumb": "assets/img/gallery-thumbs/awards.webp"
+    },
+    {
+        "id": "student-life",
+        "title": "Pupil Life & Welfare",
+        "desc": "Daily life, friendships, assembly, and mentorship at St. Francis Ntinda.",
+        "cover": "assets/img/education/cover.jpg",
+        "images": [
+            {
+                "id": "img_501",
+                "src": "assets/img/education/cover.jpg",
+                "title": "Morning Assembly & Parade",
+                "desc": "Starting the school day with prayer, national anthem, and announcements.",
+                "thumb": "assets/img/gallery-thumbs/cover.webp",
+                "width": 1000,
+                "height": 666
+            },
+            {
+                "id": "img_502",
+                "src": "assets/img/education/students-1.webp",
+                "title": "Nursery & Kindergarten Playtime",
+                "desc": "Joyful early childhood learning and outdoor play.",
+                "thumb": "assets/img/gallery-thumbs/students-1.webp",
+                "width": 1024,
+                "height": 683
+            },
+            {
+                "id": "img_503",
+                "src": "assets/img/education/students-3.webp",
+                "title": "Debate & Writers Club",
+                "desc": "Building confidence and public speaking skills among upper primary pupils.",
+                "thumb": "assets/img/gallery-thumbs/students-3.webp",
+                "width": 1024,
+                "height": 683
+            }
+        ],
+        "coverThumb": "assets/img/gallery-thumbs/cover.webp"
+    },
+    {
+        "id": "events",
+        "title": "School Events & Visitation",
+        "desc": "Parents visitation days, science fairs, and community outreach.",
+        "cover": "assets/img/education/events-3.webp",
+        "images": [
+            {
+                "id": "img_601",
+                "src": "assets/img/education/events-3.webp",
+                "title": "Annual Science & Innovation Exhibition",
+                "desc": "Pupils presenting practical science projects to parents and guests.",
+                "thumb": "assets/img/gallery-thumbs/events-3.webp",
+                "width": 1024,
+                "height": 683
+            },
+            {
+                "id": "img_602",
+                "src": "assets/img/education/events-5.webp",
+                "title": "Parents-Teachers Academic Conference",
+                "desc": "Reviewing learner progress and strengthening the parent-teacher partnership.",
+                "thumb": "assets/img/gallery-thumbs/events-5.webp",
+                "width": 1024,
+                "height": 683
+            },
+            {
+                "id": "img_603",
+                "src": "assets/img/education/events-9.webp",
+                "title": "P.7 Dedication & Blessing Service",
+                "desc": "Praying for our Primary Seven candidates ahead of UNEB examinations.",
+                "thumb": "assets/img/gallery-thumbs/events-9.webp",
+                "width": 1024,
+                "height": 683
+            }
+        ],
+        "coverThumb": "assets/img/gallery-thumbs/events-3.webp"
+    }
+]

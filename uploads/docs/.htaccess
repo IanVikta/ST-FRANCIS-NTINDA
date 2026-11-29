@@ -1,0 +1,2 @@
+# Child admission documents must only be downloaded through admin/download.php.
+Require all denied

@@ -1,0 +1,16 @@
+# Environment & secrets
+.env
+.env.*
+
+# Dependencies
+node_modules/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+
+# Runtime private applicant uploads (keep .htaccess protection)
+uploads/docs/*
+!uploads/docs/.htaccess

@@ -1,0 +1,14 @@
+{
+  "name": "st-francis-ntinda",
+  "version": "1.0.0",
+  "private": true,
+  "description": "St. Francis Day and Boarding Primary School - Ntinda Official Website",
+  "type": "module",
+  "scripts": {
+    "sync:footer": "node scripts/sync-footer.mjs"
+  },
+  "engines": {
+    "node": "24.x"
+  }
+}
+

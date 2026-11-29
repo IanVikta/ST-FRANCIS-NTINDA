@@ -1,0 +1,81 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/admin",
+      "destination": "/api/login"
+    },
+    {
+      "source": "/admin/index.php",
+      "destination": "/api/login"
+    },
+    {
+      "source": "/admin/login.php",
+      "destination": "/api/login"
+    },
+    {
+      "source": "/admin/dashboard.php",
+      "destination": "/api/dashboard"
+    },
+    {
+      "source": "/admin/api.php",
+      "destination": "/api/admin"
+    },
+    {
+      "source": "/events/generate_ics.php",
+      "destination": "/api/generate_ics"
+    },
+    {
+      "source": "/forms/contact.php",
+      "destination": "/api/contact"
+    },
+    {
+      "source": "/forms/newsletter.php",
+      "destination": "/api/newsletter"
+    },
+    {
+      "source": "/forms/request_info.php",
+      "destination": "/api/request_info"
+    },
+    {
+      "source": "/forms/schedule_tour.php",
+      "destination": "/api/schedule_tour"
+    },
+    {
+      "source": "/forms/admission_submit.php",
+      "destination": "/api/admission_submit"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        }
+      ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800, immutable"
+        }
+      ]
+    }
+  ]
+}
