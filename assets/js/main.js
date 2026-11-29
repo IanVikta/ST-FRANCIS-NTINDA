@@ -125,7 +125,36 @@
   }
 
   /**
-   * Preloader
+   * Branded Page Loader — smooth minimum visibility (~550ms) with 1.8s max safety cap
+   */
+  const sfLoader = document.querySelector('#sf-loader');
+  if (sfLoader) {
+    const startTime = performance.now();
+    const minDisplayMs = 550;
+    let dismissed = false;
+
+    const scheduleHide = () => {
+      if (dismissed) return;
+      const elapsed = performance.now() - startTime;
+      const remaining = Math.max(0, minDisplayMs - elapsed);
+      setTimeout(() => {
+        if (dismissed) return;
+        dismissed = true;
+        sfLoader.classList.add('is-hidden');
+        setTimeout(() => sfLoader.remove(), 400);
+      }, remaining);
+    };
+
+    if (document.readyState === 'complete') {
+      scheduleHide();
+    } else {
+      window.addEventListener('load', scheduleHide, { once: true });
+      setTimeout(scheduleHide, 1800);
+    }
+  }
+
+  /**
+   * Legacy Preloader fallback
    */
   const preloader = document.querySelector('#preloader');
   if (preloader) {

@@ -14,8 +14,8 @@ $csrfToken = sfAdminCsrf();
   <meta name="robots" content="noindex,nofollow">
   <meta name="csrf-token" content="<?php echo htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8'); ?>">
   <title>Admin Control Panel - St. Francis Day &amp; Boarding Primary School Ntinda</title>
-  <link href="../assets/img/bdg.png" rel="icon">
-  <link href="../assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+  <link href="../assets/img/bdg.png" rel="icon" type="image/png">
+  <link href="../assets/img/bdg.png" rel="apple-touch-icon">
   <link href="https://fonts.googleapis.com" rel="preconnect">
   <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
