@@ -1,0 +1,109 @@
+name: Verify & Deploy to Vercel
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+  pull_request:
+    branches:
+      - main
+
+concurrency:
+  group: vercel-deploy-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+  VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+  VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+
+jobs:
+  verify:
+    name: Quality & API Verification
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Check JavaScript syntax
+        run: |
+          node --check assets/js/main.js
+          node --check assets/js/gallery.js
+          node --check assets/js/social-config.js
+          node --check assets/vendor/php-email-form/validate.js
+
+      - name: Run Vercel API verification tests
+        run: node tests/verify_api.mjs
+
+      - name: Verify footer parity across public pages
+        run: |
+          node -e "
+            import('node:fs').then(fs => {
+              const partial = fs.readFileSync('components/footer.html', 'utf8').trim();
+              const pages = fs.readdirSync('.').filter(f => f.endsWith('.html'));
+              const bad = pages.filter(p => !fs.readFileSync(p, 'utf8').includes(partial));
+              if (bad.length) {
+                console.error('Footer out of sync on:', bad.join(', '));
+                process.exit(1);
+              }
+              console.log('Footer synced across ' + pages.length + ' pages.');
+            });
+          "
+
+  deploy-preview:
+    name: Deploy Preview (develop / PR)
+    needs: verify
+    if: github.event_name == 'pull_request' || github.ref == 'refs/heads/develop'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Install Vercel CLI
+        run: npm install -g vercel@48
+
+      - name: Pull Vercel Preview Environment
+        run: vercel pull --yes --environment=preview
+
+      - name: Build Preview Artifacts
+        run: vercel build
+
+      - name: Deploy Preview to Vercel
+        run: vercel deploy --prebuilt --yes
+
+  deploy-production:
+    name: Deploy Production (main)
+    needs: verify
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Install Vercel CLI
+        run: npm install -g vercel@48
+
+      - name: Pull Vercel Production Environment
+        run: vercel pull --yes --environment=production
+
+      - name: Build Production Artifacts
+        run: vercel build --prod
+
+      - name: Deploy Production to Vercel
+        run: vercel deploy --prebuilt --prod --yes
