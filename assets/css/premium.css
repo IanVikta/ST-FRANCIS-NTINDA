@@ -373,8 +373,8 @@ button, [role="button"] {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sf-loader {
-    display: none !important;
+  .sf-loader-ring {
+    animation: none;
   }
 }
 
