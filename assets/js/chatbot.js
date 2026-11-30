@@ -315,19 +315,50 @@
       messagesEl.scrollTop = messagesEl.scrollHeight;
     }
 
+    let pendingTypingTimer = null;
+    let pendingTypingEl = null;
+
+    function clearTypingIndicator() {
+      if (pendingTypingTimer) {
+        clearTimeout(pendingTypingTimer);
+        pendingTypingTimer = null;
+      }
+      if (pendingTypingEl && pendingTypingEl.parentNode) {
+        pendingTypingEl.parentNode.removeChild(pendingTypingEl);
+      }
+      pendingTypingEl = null;
+    }
+
+    function showTypingIndicator() {
+      clearTypingIndicator();
+      const bubble = document.createElement('div');
+      bubble.className = 'sf-chat-msg sf-chat-msg--bot sf-chat-typing';
+      bubble.setAttribute('aria-label', 'Assistant is typing');
+      bubble.innerHTML = '<span class="sf-typing-dots" aria-hidden="true"><span></span><span></span><span></span></span>';
+      messagesEl.appendChild(bubble);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+      pendingTypingEl = bubble;
+    }
+
     function handleQuery(rawText, fromVoice = false) {
       const clean = String(rawText || '').replace(/[\u0000-\u001F\u007F<>]/g, '').trim().slice(0, 240);
       if (!clean) return;
 
+      clearTypingIndicator();
       appendMessage('user', clean);
       const reply = findBestResponse(clean);
-      if (reply) {
+      if (!reply) return;
+
+      showTypingIndicator();
+      const delayMs = fromVoice ? 420 : 580;
+      pendingTypingTimer = setTimeout(() => {
+        clearTypingIndicator();
         appendMessage('bot', reply.answer, reply.links || []);
         // Only answer aloud when the user asked by voice (and voice replies aren't muted)
         if (fromVoice && voiceRepliesEnabled) {
           speakText(reply.answer);
         }
-      }
+      }, delayMs);
     }
 
     function renderQuickPrompts() {
@@ -469,6 +500,7 @@
       win.hidden = true;
       toggleBtn.setAttribute('aria-expanded', 'false');
       root.classList.remove('is-open');
+      clearTypingIndicator();
       stopSpeaking();
       stopListening(true);
       toggleBtn.focus();
