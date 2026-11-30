@@ -8,21 +8,29 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
-$name    = trim($_POST['name'] ?? '');
-$email   = trim($_POST['email'] ?? '');
-$phone   = trim($_POST['phone'] ?? '');
-$subject = trim($_POST['subject'] ?? '');
-$message = trim($_POST['message'] ?? '');
+require_once __DIR__ . '/_sanitize.php';
 
-if ($name === '' || $email === '' || $subject === '' || $message === '') {
+$name    = sfCleanText($_POST['name'] ?? '', 120);
+$email   = sfCleanEmail($_POST['email'] ?? '');
+$phone   = sfCleanPhone($_POST['phone'] ?? '');
+$subject = sfCleanText($_POST['subject'] ?? '', 200);
+$message = sfCleanText($_POST['message'] ?? '', 4000, true);
+
+if (!sfIsValidName($name)) {
     http_response_code(400);
-    echo 'Please complete all required fields.';
+    echo 'Name should only contain letters (no numbers).';
     exit;
 }
 
-if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+if ($email === '' || $subject === '' || strlen($message) < 10) {
     http_response_code(400);
-    echo 'Please enter a valid email address.';
+    echo 'Please complete all required fields with a valid email address.';
+    exit;
+}
+
+if ($phone !== '' && !sfIsValidPhone($phone)) {
+    http_response_code(400);
+    echo 'Please enter a valid phone number.';
     exit;
 }
 

@@ -256,24 +256,51 @@
           </div>
         </div>
 
-        <div class="cta-wrapper mt-5" data-aos="fade-up">
-          <div class="row g-0">
-            <div class="col-md-6">
-              <div class="cta-item tour">
-                <i class="bi bi-building"></i>
-                <h3>Visit Our Ntinda Campus</h3>
-                <p>Tour our classrooms, library, computer lab, boarding dormitories, and playgrounds in person with our admissions team.</p>
-                <a href="#" class="btn btn-secondary" id="scheduleTourBtn">Schedule a Tour</a>
+        <!-- Parent Essentials: Day & Boarding Overview & Admissions Guidance -->
+        <div class="admissions-essentials mt-5" data-aos="fade-up">
+          <div class="admissions-essentials-header">
+            <span class="admissions-essentials-kicker">Parent Essentials</span>
+            <h3>Day &amp; Boarding Overview &amp; Practical Guidance</h3>
+            <p>Key details to help your family prepare for enrollment, placement, and campus life at St. Francis Ntinda.</p>
+          </div>
+
+          <div class="row g-4">
+            <div class="col-lg-4 col-md-6">
+              <div class="essential-card">
+                <div class="essential-icon" aria-hidden="true"><i class="bi bi-diagram-3"></i></div>
+                <h4>Class &amp; Age Placement</h4>
+                <ul>
+                  <li><strong>Nursery:</strong> Baby, Middle &amp; Top Class (ages 3&ndash;5)</li>
+                  <li><strong>Lower Primary:</strong> Primary 1 to Primary 3 (literacy &amp; numeracy foundation)</li>
+                  <li><strong>Upper Primary:</strong> Primary 4 to Primary 7 (UNEB PLE preparation)</li>
+                </ul>
               </div>
             </div>
-            <div class="col-md-6">
-              <div class="cta-item apply">
-                <i class="bi bi-file-earmark-check"></i>
-                <h3>Ready to Apply?</h3>
-                <p>Complete the student admission application form online right now or open the full printable version.</p>
-                <div class="d-flex flex-wrap gap-2 justify-content-center">
-                  <a href="#" class="btn btn-primary" id="startApplicationBtn">Apply in Modal</a>
-                  <a href="application-form.html" class="btn btn-outline-light">Full Page / PDF Form</a>
+
+            <div class="col-lg-4 col-md-6">
+              <div class="essential-card">
+                <div class="essential-icon" aria-hidden="true"><i class="bi bi-house-heart"></i></div>
+                <h4>Day &amp; Boarding Care</h4>
+                <ul>
+                  <li><strong>Day Scholars:</strong> Nutritious hot meals, supervised co-curriculars, and optional school transport routes.</li>
+                  <li><strong>Boarders:</strong> Dedicated dormitories with resident matrons, wardens, evening prep, and on-site nursing care.</li>
+                  <li><strong>Uniforms &amp; Supplies:</strong> Official uniform guidelines and boarding checklists are issued upon admission.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="col-lg-4 col-md-12">
+              <div class="essential-card">
+                <div class="essential-icon" aria-hidden="true"><i class="bi bi-info-circle"></i></div>
+                <h4>Fees, Transfers &amp; Visits</h4>
+                <ul>
+                  <li><strong>Fees Structure:</strong> Current termly Day &amp; Boarding fee schedules are issued directly by the Bursar&rsquo;s Office.</li>
+                  <li><strong>Mid-Year Transfers:</strong> Considered across classes subject to space availability and a placement assessment.</li>
+                  <li><strong>Campus Visits:</strong> Walk-in and scheduled tours run Mon&ndash;Fri (8:00 AM&ndash;5:00 PM) and Sat (9:00 AM&ndash;2:00 PM).</li>
+                </ul>
+                <div class="essential-actions">
+                  <button type="button" class="btn btn-outline-primary btn-sm" id="scheduleTourBtn"><i class="bi bi-calendar-event me-1" aria-hidden="true"></i>Book a Campus Tour</button>
+                  <button type="button" class="btn btn-primary btn-sm" id="startApplicationBtn"><i class="bi bi-pencil-square me-1" aria-hidden="true"></i>Quick Apply</button>
                 </div>
               </div>
             </div>
@@ -413,7 +440,7 @@
           <div class="sf-footer-bottom-links">
             <a href="privacy.html">Privacy Policy</a>
             <a href="terms-of-service.html">Terms of Service</a>
-            <a href="admin/login.php" class="sf-footer-staff"><i class="bi bi-shield-lock" aria-hidden="true"></i>Staff Portal</a>
+            <a href="admin/login.html" class="sf-footer-staff"><i class="bi bi-shield-lock" aria-hidden="true"></i>Staff Portal</a>
           </div>
         </div>
       </div>
@@ -436,6 +463,7 @@
   <!-- Main JS File -->
   <script src="assets/js/social-config.js?v=20261130"></script>
   <script src="assets/js/main.js?v=20261130"></script>
+  <script src="assets/js/chatbot.js?v=20261130"></script>
 
   <!-- jQuery CDN for validation -->
   <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>

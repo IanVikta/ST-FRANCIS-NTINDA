@@ -8,22 +8,24 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
-$name    = trim($_POST['name'] ?? '');
-$email   = trim($_POST['email'] ?? '');
-$phone   = trim($_POST['phone'] ?? '');
-$date    = trim($_POST['date'] ?? '');
-$time    = trim($_POST['time'] ?? '');
-$message = trim($_POST['message'] ?? '');
+require_once __DIR__ . '/_sanitize.php';
 
-if ($name === '' || $email === '' || $phone === '' || $date === '' || $time === '') {
+$name    = sfCleanText($_POST['name'] ?? '', 120);
+$email   = sfCleanEmail($_POST['email'] ?? '');
+$phone   = sfCleanPhone($_POST['phone'] ?? '');
+$date    = sfCleanText($_POST['date'] ?? '', 40);
+$time    = sfCleanText($_POST['time'] ?? '', 40);
+$message = sfCleanText($_POST['message'] ?? '', 2000, true);
+
+if (!sfIsValidName($name)) {
     http_response_code(400);
-    echo json_encode(['success' => false, 'message' => 'Please fill in all required tour booking fields.']);
+    echo json_encode(['success' => false, 'message' => 'Name should only contain letters (no numbers).']);
     exit;
 }
 
-if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+if ($email === '' || !sfIsValidPhone($phone) || $date === '' || $time === '') {
     http_response_code(400);
-    echo json_encode(['success' => false, 'message' => 'Please enter a valid email address.']);
+    echo json_encode(['success' => false, 'message' => 'Please fill in all required tour booking fields with a valid email and phone number.']);
     exit;
 }
 

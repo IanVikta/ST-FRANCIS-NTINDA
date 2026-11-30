@@ -69,11 +69,15 @@ body{font-family:var(--sf-font-body);font-size:16px;line-height:1.6;min-height:1
 <div class="login-form"><div class="notice"><i class="bi bi-shield-lock me-1" aria-hidden="true"></i> Authorised staff only. Sign in using your assigned administrator credentials.</div>
 <?php if ($logout): ?><p class="alert alert-success" role="status">You have signed out securely.</p><?php endif; ?>
 <?php if ($error !== ''): ?><p class="alert alert-danger" role="alert"><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?></p><?php endif; ?>
-<form method="post" action="login.php" autocomplete="on">
+<form method="post" action="login.php" id="phpStaffLoginForm" autocomplete="on" novalidate>
 <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(sfAdminCsrf(), ENT_QUOTES, 'UTF-8') ?>">
-<div class="mb-3"><label class="form-label" for="username">Administrator email / username</label><input id="username" name="username" type="text" autocomplete="username" class="form-control" required maxlength="120"></div>
-<div class="mb-3"><label class="form-label" for="password">Password</label><div class="input-group"><input id="password" name="password" type="password" autocomplete="current-password" class="form-control" required><button type="button" class="btn btn-outline-secondary" id="showPassword" aria-label="Show password"><i class="bi bi-eye" aria-hidden="true"></i></button></div></div>
-<button type="submit" class="submit"><i class="bi bi-box-arrow-in-right me-1" aria-hidden="true"></i> Sign in securely</button></form>
+<div id="clientLoginErr" class="alert alert-danger d-none" role="alert"></div>
+<div class="mb-3"><label class="form-label" for="username">Administrator email / username</label><input id="username" name="username" type="text" autocomplete="username" class="form-control" required minlength="3" maxlength="120" placeholder="e.g. admin@stfrancisntinda.sc.ug"></div>
+<div class="mb-3"><label class="form-label" for="password">Password</label><div class="input-group"><input id="password" name="password" type="password" autocomplete="current-password" class="form-control" required minlength="6" maxlength="128" placeholder="Enter your password"><button type="button" class="btn btn-outline-secondary" id="showPassword" aria-label="Show password"><i class="bi bi-eye" aria-hidden="true"></i></button></div></div>
+<button type="submit" class="submit" id="phpLoginSubmit"><i class="bi bi-box-arrow-in-right me-1" aria-hidden="true"></i> Sign in securely</button></form>
 <div class="login-footer"><a href="../index.html"><i class="bi bi-arrow-left me-1" aria-hidden="true"></i>School website</a><a href="../contact.html">Need assistance?</a></div></div></main>
-<script>document.getElementById('showPassword').addEventListener('click',function(){const i=document.getElementById('password');const show=i.type==='password';i.type=show?'text':'password';this.setAttribute('aria-label',show?'Hide password':'Show password');this.firstElementChild.className='bi '+(show?'bi-eye-slash':'bi-eye')});</script>
+<script>
+document.getElementById('showPassword').addEventListener('click',function(){const i=document.getElementById('password');const show=i.type==='password';i.type=show?'text':'password';this.setAttribute('aria-label',show?'Hide password':'Show password');this.firstElementChild.className='bi '+(show?'bi-eye-slash':'bi-eye')});
+document.getElementById('phpStaffLoginForm').addEventListener('submit',function(e){const u=document.getElementById('username'),p=document.getElementById('password'),err=document.getElementById('clientLoginErr');u.value=u.value.replace(/[\u0000-\u001F\u007F<>]/g,'').trim();if(u.value.length<3||p.value.length<6){e.preventDefault();err.textContent='Please enter a valid administrator username (3+ characters) and password (6+ characters).';err.classList.remove('d-none');(u.value.length<3?u:p).focus();return;}err.classList.add('d-none');const btn=document.getElementById('phpLoginSubmit');btn.disabled=true;btn.textContent='Signing in…';});
+</script>
 </body></html>

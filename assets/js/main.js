@@ -350,6 +350,17 @@
   }
 
   /**
+   * Prevent digits in person name fields across all public forms (Contact, Admissions, Application Form)
+   */
+  document.querySelectorAll('input[name="name"], input[name$="_name"], input[name="surname"], input[name="given_name"], input[name="other_names"]').forEach(input => {
+    input.addEventListener('input', () => {
+      if (/\d/.test(input.value)) {
+        input.value = input.value.replace(/\d+/g, '');
+      }
+    });
+  });
+
+  /**
    * Shared Footer Newsletter Validation & Submission
    */
   document.querySelectorAll('.footer-newsletter-form').forEach(function(form) {
@@ -367,8 +378,9 @@
       e.preventDefault();
       clearMessages();
 
-      const email = emailInput.value.trim();
-      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      const email = emailInput.value.replace(/[\u0000-\u001F\u007F<>]/g, '').trim().toLowerCase().slice(0, 180);
+      emailInput.value = email;
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
       if (!email || !emailRegex.test(email)) {
         emailInput.classList.add('newsletter-error');

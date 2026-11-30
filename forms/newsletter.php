@@ -8,9 +8,11 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
-$email = strtolower(trim($_POST['email'] ?? ''));
+require_once __DIR__ . '/_sanitize.php';
 
-if ($email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+$email = sfCleanEmail($_POST['email'] ?? '');
+
+if ($email === '') {
     http_response_code(400);
     echo json_encode(['success' => false, 'message' => 'Please enter a valid email address.']);
     exit;

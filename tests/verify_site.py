@@ -19,7 +19,7 @@ for page in files:
     title = soup.title.get_text(' ', strip=True) if soup.title else ''
     if not title: failures.append(f'{page.name}: missing title')
     if not soup.select_one('meta[name="description"]'): failures.append(f'{page.name}: missing description')
-    if not soup.select_one('link[href="assets/css/premium.css"]'): failures.append(f'{page.name}: design system missing')
+    if not soup.select_one('link[href^="assets/css/premium.css"]'): failures.append(f'{page.name}: design system missing')
     skip = soup.select_one('a.skip-link')
     if not skip or not soup.select_one(skip['href']): failures.append(f'{page.name}: skip link does not resolve')
     if not soup.select_one('button.mobile-nav-toggle[aria-expanded]'): failures.append(f'{page.name}: mobile nav missing aria expanded')

@@ -553,20 +553,46 @@ button, [role="button"] {
     opacity: 1;
   }
 
-  .navmenu .dropdown-trigger {
-    width: 24px;
-    height: 34px;
-    margin-left: -6px;
-    margin-right: 2px;
-  }
-
   .navmenu li.dropdown {
-    display: flex;
+    display: inline-flex;
     align-items: center;
+    border-radius: var(--sf-radius-sm);
+    color: var(--sf-navy);
+    transition: background-color var(--sf-duration-fast) ease, color var(--sf-duration-fast) ease;
   }
 
-  .navmenu li.dropdown > a {
-    padding-right: 6px !important;
+  .navmenu li.dropdown:hover,
+  .navmenu li.dropdown:focus-within,
+  .navmenu li.dropdown:has(> a.active) {
+    background: var(--sf-red-soft);
+    color: var(--sf-red);
+  }
+
+  .navmenu li.dropdown > a,
+  .navmenu li.dropdown:hover > a,
+  .navmenu li.dropdown > a.active,
+  .navmenu li.dropdown > a:focus-visible {
+    background: transparent;
+    padding: 10px 4px 10px 12px !important;
+  }
+
+  .navmenu li.dropdown:hover > a,
+  .navmenu li.dropdown:focus-within > a,
+  .navmenu li.dropdown:has(> a.active) > a,
+  .navmenu li.dropdown:hover > .dropdown-trigger,
+  .navmenu li.dropdown:focus-within > .dropdown-trigger,
+  .navmenu li.dropdown:has(> a.active) > .dropdown-trigger {
+    color: var(--sf-red);
+  }
+
+  .navmenu .dropdown-trigger {
+    width: auto;
+    height: auto;
+    padding: 10px 10px 10px 2px;
+    margin: 0;
+    font-size: 0.72rem;
+    line-height: 1;
+    color: inherit;
   }
 }
 
@@ -1325,6 +1351,175 @@ section,
   .director-more-link {
     width: 100%;
     justify-content: center;
+  }
+}
+
+/* ==========================================================================
+   Admissions Parent Essentials Block
+   ========================================================================== */
+.admissions-essentials {
+  padding-top: 1.5rem;
+}
+
+.admissions-essentials-header {
+  max-width: 680px;
+  margin-bottom: 1.75rem;
+}
+
+.admissions-essentials-kicker {
+  display: inline-block;
+  font-size: var(--sf-text-caption);
+  font-weight: var(--sf-weight-bold);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--sf-red);
+  margin-bottom: 0.35rem;
+}
+
+.admissions-essentials-header h3 {
+  font-family: var(--sf-font-heading);
+  font-size: var(--sf-text-section);
+  font-weight: var(--sf-weight-bold);
+  color: var(--sf-navy);
+  letter-spacing: var(--sf-tracking-heading);
+  margin: 0 0 0.4rem;
+}
+
+.admissions-essentials-header p {
+  color: var(--sf-text-muted);
+  font-size: var(--sf-text-body);
+  margin: 0;
+}
+
+.essential-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 1.6rem 1.5rem;
+  background: var(--sf-surface);
+  border: 1px solid var(--sf-border);
+  border-radius: var(--sf-radius-lg);
+  box-shadow: var(--sf-shadow-sm);
+}
+
+.essential-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--sf-radius-md);
+  background: var(--sf-red-soft);
+  border: 1px solid #f3c6ce;
+  color: var(--sf-red);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+}
+
+.essential-card h4 {
+  font-family: var(--sf-font-heading);
+  font-size: var(--sf-text-card);
+  font-weight: var(--sf-weight-bold);
+  color: var(--sf-navy);
+  margin: 0 0 0.75rem;
+}
+
+.essential-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  flex: 1 1 auto;
+}
+
+.essential-card li {
+  font-size: var(--sf-text-support);
+  line-height: 1.55;
+  color: var(--sf-text);
+  padding-left: 1rem;
+  position: relative;
+}
+
+.essential-card li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--sf-red);
+}
+
+.essential-card li strong {
+  color: var(--sf-navy);
+}
+
+.essential-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--sf-border);
+}
+
+/* ==========================================================================
+   Contact Page: Map Separation, Campus Backdrop & Input Icon Fix
+   ========================================================================== */
+.contact.section {
+  padding-bottom: 0;
+}
+
+.contact .map-section {
+  height: 440px;
+  border-top: 1px solid var(--sf-border);
+  border-bottom: 1px solid var(--sf-border);
+}
+
+.contact .contact-form-backdrop {
+  position: relative;
+  padding: 4.25rem 0 4.75rem;
+  background:
+    linear-gradient(125deg, rgba(15, 33, 51, 0.9) 0%, rgba(21, 43, 64, 0.84) 100%),
+    url('../img/education/campus-3.webp') center / cover no-repeat;
+}
+
+.contact .form-container-overlap {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.contact .contact-form-wrapper {
+  background: var(--sf-surface);
+  border-radius: var(--sf-radius-xl);
+  border-top: 4px solid var(--sf-red);
+  box-shadow: 0 24px 60px rgba(8, 22, 36, 0.28);
+  padding: 2.5rem;
+}
+
+.contact .contact-form-wrapper .form-group .input-with-icon {
+  position: relative;
+}
+
+.contact .contact-form-wrapper .form-group .input-with-icon i {
+  pointer-events: none;
+  color: var(--sf-text-muted);
+}
+
+@media (max-width: 767px) {
+  .contact .map-section {
+    height: 320px;
+  }
+
+  .contact .contact-form-backdrop {
+    padding: 2.75rem 0 3.25rem;
+  }
+
+  .contact .contact-form-wrapper {
+    padding: 1.5rem 1.25rem;
   }
 }
 
@@ -2468,6 +2663,373 @@ body:has(.albums-section) .lightbox-overlay button:focus-visible {
 
   .footer .footer-top {
     padding-top: 48px;
+  }
+}
+
+/* ==========================================================================
+   St. Francis School Assistant Chatbot (with Voice Input & Spoken Replies)
+   ========================================================================== */
+.sf-chatbot {
+  position: fixed;
+  right: 16px;
+  bottom: 72px;
+  z-index: 9990;
+  font-family: var(--sf-font-body);
+}
+
+.sf-chatbot-fab {
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.22);
+  background: var(--sf-navy);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(15, 31, 56, 0.3);
+  transition: transform var(--sf-duration-fast) ease, background-color var(--sf-duration-fast) ease, box-shadow var(--sf-duration-fast) ease;
+}
+
+.sf-chatbot-fab:hover,
+.sf-chatbot-fab:focus-visible {
+  background: var(--sf-red);
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 12px 28px rgba(190, 36, 56, 0.36);
+}
+
+.sf-chatbot-window[hidden] {
+  display: none !important;
+}
+
+.sf-chatbot-window {
+  position: absolute;
+  right: 0;
+  bottom: 58px;
+  width: 376px;
+  max-width: calc(100vw - 24px);
+  height: min(540px, calc(100dvh - 120px));
+  padding: 0 !important;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--sf-surface);
+  border: 1px solid var(--sf-border-strong);
+  border-radius: var(--sf-radius-xl);
+  box-shadow: 0 20px 50px rgba(15, 31, 56, 0.24);
+  overflow: hidden;
+  animation: sfChatSlideUp 0.2s ease-out;
+}
+
+@keyframes sfChatSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.sf-chatbot-header {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 14px;
+  background: var(--sf-navy);
+  color: #ffffff;
+  border-bottom: 2px solid var(--sf-red);
+}
+
+.sf-chatbot-identity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.sf-chatbot-identity img {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #ffffff;
+  padding: 3px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.sf-chatbot-identity h2 {
+  font-family: var(--sf-font-heading);
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.sf-chatbot-identity p {
+  font-size: 0.74rem;
+  color: var(--sf-gold);
+  margin: 2px 0 0;
+  line-height: 1.2;
+}
+
+.sf-chatbot-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.sf-chatbot-icon-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--sf-radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: background-color var(--sf-duration-fast) ease, border-color var(--sf-duration-fast) ease;
+}
+
+.sf-chatbot-icon-btn:hover,
+.sf-chatbot-icon-btn:focus-visible {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.sf-chatbot-icon-btn.is-active {
+  background: var(--sf-red);
+  border-color: var(--sf-red);
+}
+
+.sf-chatbot-messages {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 14px;
+  background: var(--sf-bg);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sf-chat-msg {
+  max-width: 88%;
+  padding: 10px 13px;
+  border-radius: 14px;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  word-wrap: break-word;
+}
+
+.sf-chat-msg p {
+  margin: 0;
+}
+
+.sf-chat-msg--bot {
+  align-self: flex-start;
+  background: #ffffff;
+  color: var(--sf-navy);
+  border: 1px solid var(--sf-border);
+  border-bottom-left-radius: 4px;
+  box-shadow: 0 2px 6px rgba(15, 31, 56, 0.05);
+}
+
+.sf-chat-msg--bot p {
+  color: var(--sf-navy);
+}
+
+.sf-chat-msg--user {
+  align-self: flex-end;
+  background: var(--sf-navy);
+  color: #ffffff;
+  border-bottom-right-radius: 4px;
+}
+
+.sf-chat-msg--user p {
+  color: #ffffff !important;
+}
+
+.sf-chat-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 9px;
+}
+
+.sf-chat-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(190, 36, 56, 0.09);
+  border: 1px solid rgba(190, 36, 56, 0.24);
+  color: var(--sf-red);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color var(--sf-duration-fast) ease, color var(--sf-duration-fast) ease, border-color var(--sf-duration-fast) ease;
+}
+
+.sf-chat-links a:hover,
+.sf-chat-links a:focus-visible {
+  background: var(--sf-red);
+  border-color: var(--sf-red);
+  color: #ffffff;
+}
+
+.sf-chatbot-quick {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  overflow-x: auto;
+  padding: 9px 12px;
+  background: var(--sf-surface);
+  border-top: 1px solid var(--sf-border);
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.sf-chatbot-quick::-webkit-scrollbar {
+  display: none;
+}
+
+.sf-chat-chip {
+  flex: 0 0 auto;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--sf-border-strong);
+  background: var(--sf-bg);
+  color: var(--sf-navy);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color var(--sf-duration-fast) ease, color var(--sf-duration-fast) ease, border-color var(--sf-duration-fast) ease;
+}
+
+.sf-chat-chip:hover,
+.sf-chat-chip:focus-visible {
+  background: var(--sf-navy);
+  border-color: var(--sf-navy);
+  color: #ffffff;
+}
+
+.sf-chatbot-form {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 12px;
+  background: var(--sf-surface);
+  border-top: 1px solid var(--sf-border);
+}
+
+.sf-chatbot-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: var(--sf-radius-md);
+  border: 1px solid var(--sf-border-strong);
+  background: var(--sf-bg);
+  color: var(--sf-navy);
+  font-family: var(--sf-font-body);
+  font-size: 0.88rem;
+}
+
+.sf-chatbot-input:focus {
+  outline: none;
+  border-color: var(--sf-red);
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(190, 36, 56, 0.14);
+}
+
+.sf-chatbot-mic,
+.sf-chatbot-send {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: var(--sf-radius-md);
+  border: 1px solid transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.96rem;
+  cursor: pointer;
+  transition: background-color var(--sf-duration-fast) ease, color var(--sf-duration-fast) ease, border-color var(--sf-duration-fast) ease;
+}
+
+.sf-chatbot-mic {
+  background: var(--sf-bg);
+  border-color: var(--sf-border-strong);
+  color: var(--sf-navy);
+}
+
+.sf-chatbot-mic:hover,
+.sf-chatbot-mic:focus-visible {
+  border-color: var(--sf-navy);
+  background: #e2e8f0;
+}
+
+.sf-chatbot-mic.is-listening {
+  background: var(--sf-red);
+  border-color: var(--sf-red);
+  color: #ffffff;
+  animation: sfChatMicPulse 1.2s ease-in-out infinite;
+}
+
+@keyframes sfChatMicPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(190, 36, 56, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(190, 36, 56, 0);
+  }
+}
+
+.sf-chatbot-send {
+  background: var(--sf-red);
+  color: #ffffff;
+}
+
+.sf-chatbot-send:hover,
+.sf-chatbot-send:focus-visible {
+  background: var(--sf-red-hover);
+}
+
+@media (max-width: 575px) {
+  .sf-chatbot {
+    right: 12px;
+    bottom: 68px;
+  }
+
+  .sf-chatbot-fab {
+    width: 48px;
+    height: 48px;
+    padding: 0;
+  }
+
+  .sf-chatbot-window {
+    position: fixed;
+    right: 12px;
+    left: 12px;
+    bottom: 120px;
+    width: auto;
+    max-width: none;
+    height: min(500px, calc(100dvh - 140px));
   }
 }
 

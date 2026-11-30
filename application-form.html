@@ -904,7 +904,7 @@
           <div class="sf-footer-bottom-links">
             <a href="privacy.html">Privacy Policy</a>
             <a href="terms-of-service.html">Terms of Service</a>
-            <a href="admin/login.php" class="sf-footer-staff"><i class="bi bi-shield-lock" aria-hidden="true"></i>Staff Portal</a>
+            <a href="admin/login.html" class="sf-footer-staff"><i class="bi bi-shield-lock" aria-hidden="true"></i>Staff Portal</a>
           </div>
         </div>
       </div>
@@ -924,6 +924,7 @@
   <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
   <script src="assets/js/social-config.js?v=20261130"></script>
   <script src="assets/js/main.js?v=20261130"></script>
+  <script src="assets/js/chatbot.js?v=20261130"></script>
 
   <!-- jsPDF & AutoTable for PDF Generation -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -1205,7 +1206,15 @@
         }
       }
 
-      const valOrLine = (v, fallback = '___________________________') => (v && String(v).trim() !== '' ? String(v).trim() : fallback);
+      const valOrLine = (v) => {
+        if (v === null || v === undefined) return '';
+        const text = String(v).trim();
+        return text === '' || text.toLowerCase() === 'null' ? '' : text;
+      };
+
+      const hasUserInput = Boolean(
+        data.student_first_name || data.student_last_name || data.guardian1_fullname || data.guardian1_email
+      );
 
       // Check attached files status
       const getFileStatus = (inputId) => {
@@ -1339,7 +1348,7 @@
       doc.text('Ref No: ' + currentApplicationRef, pageWidth - margin - 4, 55, { align: 'right' });
       doc.setFont('helvetica', 'normal');
       doc.setFontSize(7.8);
-      doc.text('Class: ' + valOrLine(data.student_grade, '________') + '  |  Section: ' + valOrLine(data.boarding_status, '____________'), pageWidth - margin - 4, 59.8, { align: 'right' });
+      doc.text('Class: ' + valOrLine(data.student_grade) + '  |  Section: ' + valOrLine(data.boarding_status), pageWidth - margin - 4, 59.8, { align: 'right' });
 
       let currentY = 65;
 
@@ -1367,6 +1376,7 @@
             textColor: COLOR_TEXT,
             lineColor: COLOR_BORDER,
             lineWidth: 0.2,
+            minCellHeight: 7,
             cellPadding: { top: 1.8, bottom: 1.8, left: 2.5, right: 2.5 },
             valign: 'middle'
           },
@@ -1392,13 +1402,13 @@
       // SECTION 1: PUPIL & ENROLLMENT PARTICULARS
       addSectionTable('1. PUPIL & ENROLLMENT PARTICULARS', [
         ['Pupil Full Name *', valOrLine(fullName), 'Date of Birth *', valOrLine(data.student_dob)],
-        ['Gender *', valOrLine(data.student_gender), 'Nationality *', valOrLine(data.student_nationality)],
-        ['Religion *', valOrLine(data.student_religion), 'LIN / EMIS No.', valOrLine(data.student_lin, 'N/A')],
+        ['Gender *', valOrLine(data.student_gender), 'Nationality *', hasUserInput ? valOrLine(data.student_nationality) : ''],
+        ['Religion *', valOrLine(data.student_religion), 'LIN / EMIS No.', valOrLine(data.student_lin)],
         ['Class Applying For *', valOrLine(data.student_grade), 'Boarding Status *', valOrLine(data.boarding_status)],
-        ['Entry Term *', valOrLine(data.entry_term), 'School Shuttle Van', valOrLine(data.transport_needed, 'Not Required')],
+        ['Entry Term *', valOrLine(data.entry_term), 'School Shuttle Van', hasUserInput ? valOrLine(data.transport_needed) : ''],
         ['Home Address *', { content: valOrLine(data.student_address), colSpan: 3 }],
-        ['Previous School', valOrLine(data.previous_school_name, 'N/A'), 'School Location', valOrLine(data.previous_school_address, 'N/A')],
-        ['Last Class & Grade', valOrLine(data.previous_class_grade, 'N/A'), 'Reason for Transfer', valOrLine(data.reason_for_transfer, 'N/A')]
+        ['Previous School', valOrLine(data.previous_school_name), 'School Location', valOrLine(data.previous_school_address)],
+        ['Last Class & Grade', valOrLine(data.previous_class_grade), 'Reason for Transfer', valOrLine(data.reason_for_transfer)]
       ]);
 
       // SECTION 2: PARENT / LEGAL GUARDIAN PARTICULARS
@@ -1407,42 +1417,48 @@
           { content: 'PRIMARY PARENT / GUARDIAN 1 (Mandatory *)', colSpan: 2, styles: { fillColor: COLOR_RED_SOFT, textColor: COLOR_RED_DARK, fontStyle: 'bold', halign: 'center' } },
           { content: 'SECONDARY PARENT / GUARDIAN 2 (Optional)', colSpan: 2, styles: { fillColor: COLOR_BG_SOFT, textColor: COLOR_NAVY_DARK, fontStyle: 'bold', halign: 'center' } }
         ],
-        ['Full Name *', valOrLine(data.guardian1_fullname), 'Full Name', valOrLine(data.guardian2_fullname, 'N/A')],
-        ['Relationship *', valOrLine(data.guardian1_relationship), 'Relationship', valOrLine(data.guardian2_relationship, 'N/A')],
-        ['NIN / Passport No. *', valOrLine(data.guardian1_nin), 'NIN / Passport No.', valOrLine(data.guardian2_nin, 'N/A')],
-        ['Primary Phone *', valOrLine(data.guardian1_phone_primary), 'Primary Phone', valOrLine(data.guardian2_phone_primary, 'N/A')],
-        ['Alternate Phone', valOrLine(data.guardian1_phone_alt, 'N/A'), 'Alternate Phone', valOrLine(data.guardian2_phone_alt, 'N/A')],
-        ['Email Address *', valOrLine(data.guardian1_email), 'Email Address', valOrLine(data.guardian2_email, 'N/A')],
-        ['Occupation/Work *', valOrLine(data.guardian1_occupation), 'Occupation/Work', valOrLine(data.guardian2_occupation, 'N/A')],
-        ['Address', valOrLine(data.guardian1_address, 'Same as pupil'), 'Address', valOrLine(data.guardian2_address, 'Same as pupil')]
+        ['Full Name *', valOrLine(data.guardian1_fullname), 'Full Name', valOrLine(data.guardian2_fullname)],
+        ['Relationship *', valOrLine(data.guardian1_relationship), 'Relationship', valOrLine(data.guardian2_relationship)],
+        ['NIN / Passport No. *', valOrLine(data.guardian1_nin), 'NIN / Passport No.', valOrLine(data.guardian2_nin)],
+        ['Primary Phone *', valOrLine(data.guardian1_phone_primary), 'Primary Phone', valOrLine(data.guardian2_phone_primary)],
+        ['Alternate Phone', valOrLine(data.guardian1_phone_alt), 'Alternate Phone', valOrLine(data.guardian2_phone_alt)],
+        ['Email Address *', valOrLine(data.guardian1_email), 'Email Address', valOrLine(data.guardian2_email)],
+        ['Occupation/Work *', valOrLine(data.guardian1_occupation), 'Occupation/Work', valOrLine(data.guardian2_occupation)],
+        ['Address', valOrLine(data.guardian1_address), 'Address', valOrLine(data.guardian2_address)]
       ]);
 
       // SECTION 3: EMERGENCY CONTACT & NEXT-OF-KIN
       addSectionTable('3. EMERGENCY CONTACT & AUTHORIZED NEXT-OF-KIN', [
         ['Full Name *', valOrLine(data.emergency_fullname), 'Relationship *', valOrLine(data.emergency_relationship)],
-        ['Primary Phone *', valOrLine(data.emergency_phone_primary), 'Alternate Phone', valOrLine(data.emergency_phone_alt, 'N/A')],
+        ['Primary Phone *', valOrLine(data.emergency_phone_primary), 'Alternate Phone', valOrLine(data.emergency_phone_alt)],
         ['Residential / Work Address *', { content: valOrLine(data.emergency_address), colSpan: 3 }]
       ]);
 
       // SECTION 4: PUPIL MEDICAL & HEALTH PROFILE
       addSectionTable('4. PUPIL MEDICAL & HEALTH PROFILE', [
-        ['Immunization Status *', valOrLine(data.immunization_status), 'Blood Group', valOrLine(data.blood_group, 'Unknown')],
-        ['Known Allergies', valOrLine(data.allergies, 'None reported'), 'Chronic Conditions', valOrLine(data.chronic_conditions, 'None reported')],
-        ['Current Medications', valOrLine(data.current_medications, 'None'), 'Dietary Needs', valOrLine(data.dietary_needs, 'None / Standard')],
-        ['Family Doctor / Clinic', valOrLine(data.doctor_name, 'N/A'), 'Doctor Contact', valOrLine(data.doctor_contact, 'N/A')]
+        ['Immunization Status *', valOrLine(data.immunization_status), 'Blood Group', valOrLine(data.blood_group)],
+        ['Known Allergies', valOrLine(data.allergies), 'Chronic Conditions', valOrLine(data.chronic_conditions)],
+        ['Current Medications', valOrLine(data.current_medications), 'Dietary Needs', valOrLine(data.dietary_needs)],
+        ['Family Doctor / Clinic', valOrLine(data.doctor_name), 'Doctor Contact', valOrLine(data.doctor_contact)]
       ]);
 
       // SECTION 5: ACADEMIC, BEHAVIORAL & FAMILY BACKGROUND
-      const specialNeedsText = (data.special_needs || 'No') + (data.special_needs_details ? ' (' + data.special_needs_details + ')' : '');
-      const supportText = (data.support_history || 'No') + (data.support_details ? ' (' + data.support_details + ')' : '');
-      const suspensionText = (data.suspension_history || 'No') + (data.suspension_details ? ' (' + data.suspension_details + ')' : '');
-      const siblingsText = (data.siblings_enrolled || 'No') + (data.siblings_details ? ' (' + data.siblings_details + ')' : '');
+      const combineAnswer = (choice, details) => {
+        if (!hasUserInput) return '';
+        const base = valOrLine(choice);
+        const extra = valOrLine(details);
+        return base + (extra ? (base ? ' (' + extra + ')' : extra) : '');
+      };
+      const specialNeedsText = combineAnswer(data.special_needs, data.special_needs_details);
+      const supportText = combineAnswer(data.support_history, data.support_details);
+      const suspensionText = combineAnswer(data.suspension_history, data.suspension_details);
+      const siblingsText = combineAnswer(data.siblings_enrolled, data.siblings_details);
 
       addSectionTable('5. LEARNING SUPPORT, INTERESTS & FAMILY BACKGROUND', [
         ['Special Needs *', specialNeedsText, 'Past Learning Support', supportText],
         ['Disciplinary History', suspensionText, 'Home Language(s) *', valOrLine(data.preferred_language)],
-        ['Pupil Interests/Clubs', valOrLine(data.pupil_interests, 'General Sports & Clubs'), 'Siblings at School', siblingsText],
-        ['How You Heard of Us', valOrLine(data.referral_source, 'N/A'), 'Parent Comments', valOrLine(data.additional_comments, 'None')]
+        ['Pupil Interests/Clubs', valOrLine(data.pupil_interests), 'Siblings at School', siblingsText],
+        ['How You Heard of Us', valOrLine(data.referral_source), 'Parent Comments', valOrLine(data.additional_comments)]
       ]);
 
       // SECTION 6: REQUIRED DOCUMENTS CHECKLIST
@@ -1455,7 +1471,7 @@
       // SECTION 7: PARENT / GUARDIAN DECLARATION & SIGNATURE
       const chk = (id) => {
         const el = document.getElementById(id);
-        return el && el.checked ? '[X] Confirmed' : '[  ] Pending';
+        return el && el.checked ? '[X] Confirmed' : '[  ]';
       };
 
       addSectionTable('7. PARENT / GUARDIAN DECLARATION & CONSENT', [
@@ -1465,16 +1481,16 @@
           'Parent/Guardian Name *',
           valOrLine(data.parent_signature),
           'Signature & Date *',
-          'Signed: ____________________  Date: ' + valOrLine(data.signature_date, '____/____/2025')
+          valOrLine(data.signature_date)
         ]
       ]);
 
       // SECTION 8: FOR OFFICIAL SCHOOL USE ONLY
       addSectionTable('8. FOR OFFICIAL SCHOOL USE ONLY (ADMISSIONS OFFICE)', [
-        ['Application Received By', '___________________________', 'Date Received', '____ / ____ / 2025'],
-        ['Interview / Assessment Score', '___________________________', 'Class Placed', '___________________________'],
-        ['Admission Decision', '[  ] Admitted   [  ] Waitlisted   [  ] Deferred', 'Admission No.', 'SFP / ______ / ______'],
-        ['Headteacher Signature & Official School Stamp', { content: '\n\n_____________________________________________', colSpan: 3 }]
+        ['Application Received By', '', 'Date Received', ''],
+        ['Interview / Assessment Score', '', 'Class Placed', ''],
+        ['Admission Decision', '[  ] Admitted   [  ] Waitlisted   [  ] Deferred', 'Admission No.', ''],
+        ['Headteacher Signature & Official School Stamp', { content: '\n\n', colSpan: 3 }]
       ]);
 
       // --- ADD FOOTER TO ALL PAGES ---

@@ -1,11 +1,20 @@
 /** Vercel form delivery. Set RESEND_API_KEY, SCHOOL_NOTIFICATION_EMAIL,
  *  and SCHOOL_FROM_EMAIL in Vercel project environment variables. */
-export const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const maxText = (value, limit = 4000) => String(value ?? '').trim().slice(0, limit);
+export const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+export const NAME_REGEX = /^[\p{L}\s'.-]{2,120}$/u;
+const maxText = (value, limit = 4000, singleLine = false) => {
+  let clean = String(value ?? '')
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '')
+    .replace(/<[^>]*>/g, '');
+  clean = singleLine ? clean.replace(/[\r\n]+/g, ' ').replace(/\s+/g, ' ').trim() : clean.trim();
+  return clean.slice(0, limit);
+};
 const err = (message, status = 400) => ({ ok: false, message, status });
 export function readFields(formData, fields) {
   const output = {};
-  for (const [name, length = 200] of fields) output[name] = maxText(formData.get(name), length);
+  for (const [name, length = 200] of fields) {
+    output[name] = maxText(formData.get(name), length, length <= 250);
+  }
   return output;
 }
 export async function sendSchoolMail(subject, content, options = {}) {
