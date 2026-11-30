@@ -493,7 +493,11 @@
         );
         renderQuickPrompts();
       }
-      setTimeout(() => input.focus(), 60);
+      // Only auto-focus the text input on desktop so mobile doesn't pop up the keyboard immediately
+      const isDesktopPointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches && window.innerWidth >= 768;
+      if (isDesktopPointer) {
+        setTimeout(() => input.focus(), 60);
+      }
     }
 
     function closeChat() {
